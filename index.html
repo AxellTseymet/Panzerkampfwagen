@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panzerkampfwagen</title>
-    <link rel="icon" type="image/x-icon" href="skull.ico">
+    <title>Кодекс этики инспектора Schadge</title>
+    <link rel="icon" type="image/x-icon" href="Stalker.ico">
     <style>
         @font-face {
             font-family: 'Warface';
@@ -13,26 +13,28 @@
             font-style: normal;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+            font-family: 'Warface', 'Arial Black', sans-serif !important;
+        }
 
         body {
             background-color: #0b0b0b;
             color: #fff;
-            font-family: 'Warface', 'Arial Black', sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            height: 100vh;
+            justify-content: flex-start;
+            min-height: 100vh;
             margin: 0;
+            padding: 40px 15px 60px;
             text-align: center;
-            overflow: hidden;
+            overflow-x: hidden;
             position: relative;
-            user-select: none;
         }
 
         #ribbonCanvas {
-            position: absolute;
+            position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
@@ -43,180 +45,414 @@
 
         #ribbonCanvas:active { cursor: grabbing; }
 
-        h1, .subtitle, #timer, .motivation {
+        .wrap {
             position: relative;
             z-index: 5;
-            pointer-events: none;
+            width: 100%;
+            max-width: 780px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
         }
 
         h1 {
-            font-size: 3rem;
-            margin-bottom: 5px;
+            font-size: 2.3rem;
+            margin: 0;
             color: #ffcc00;
-            text-shadow: 3px 3px 0 #000, 0 0 20px rgba(255, 204, 0, 0.4);
+            text-shadow: 3px 3px 0 #000, 0 0 20px rgba(255, 204, 0, 0.35);
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         .subtitle {
-            font-size: 1.3rem;
+            font-size: 1rem;
             background-color: #ffcc00;
             color: #000;
             padding: 5px 15px;
             transform: rotate(-1deg);
             box-shadow: 4px 4px 0 #000;
-            margin-bottom: 5px;
             text-transform: uppercase;
+            display: inline-block;
         }
 
-        #timer {
+        .nav-bar {
             display: flex;
-            gap: 15px;
-            margin-top: 30px;
-            pointer-events: auto;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            width: 100%;
         }
 
-        .time-block {
+        .nav-link {
+            color: #ffcc00;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
             background: #111;
-            padding: 15px 25px;
+            padding: 8px 12px;
+            border: 2px solid #ffcc00;
+            box-shadow: 3px 3px 0 #000;
+            transition: transform 0.08s, background-color 0.1s;
+        }
+
+        .nav-link:hover {
+            background: #1c1c1c;
+        }
+
+        .nav-link:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #000;
+        }
+
+        .card {
+            background: #111;
             border: 3px solid #ffcc00;
-            box-shadow: 5px 5px 0 #000;
-            min-width: 90px;
+            box-shadow: 6px 6px 0 #000;
+            padding: 22px;
+            width: 100%;
+            text-align: left;
             position: relative;
         }
 
-        .time-block::before {
+        .card::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(rgba(255,254,0,0.03) 50%, rgba(0,0,0,0.1) 50%), linear-gradient(90deg, rgba(255,255,255,0.03) 50%, rgba(0,0,0,0.1) 50%);
+            background:
+                linear-gradient(rgba(255, 254, 0, 0.025) 50%, rgba(0, 0, 0, 0.12) 50%),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 50%, rgba(0, 0, 0, 0.12) 50%);
             background-size: 4px 4px;
             pointer-events: none;
         }
 
-        .time-number {
-            font-size: 3.5rem;
-            color: #ffcc00;
-            display: block;
-            text-shadow: 2px 2px 0 #000;
+        .card > * {
             position: relative;
             z-index: 1;
         }
 
-        .time-label {
-            font-size: 0.9rem;
-            color: #888;
+        h2 {
+            margin: 0 0 12px;
+            font-size: 1.2rem;
+            color: #ffcc00;
             text-transform: uppercase;
-            margin-top: 5px;
-            display: block;
-            position: relative;
-            z-index: 1;
+            text-shadow: 2px 2px 0 #000;
         }
 
-        .motivation {
-            margin-top: 50px;
-            font-size: 1.1rem;
+        p {
+            margin: 0 0 12px;
+            font-size: 0.95rem;
+            color: #ddd;
+            line-height: 1.55;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul {
+            margin: 8px 0 0;
+            padding-left: 22px;
+            color: #ccc;
+            line-height: 1.55;
+            font-size: 0.92rem;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .rules-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .rules-list > li {
+            border-left: 3px solid #ffcc00;
+            padding-left: 14px;
+            margin-bottom: 16px;
+        }
+
+        .rules-list > li:last-child {
+            margin-bottom: 0;
+        }
+
+        .rule-head {
             color: #ffcc00;
-            max-width: 420px;
-            border-left: 4px solid #ffcc00;
-            padding-left: 15px;
-            text-align: left;
+            text-transform: uppercase;
+            font-size: 0.98rem;
+            display: block;
+            margin-bottom: 4px;
         }
 
         .contact-block {
-            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .btn-gold, .btn-action {
+            background: #1a1a1a;
+            color: #ffcc00;
+            border: 2px solid #ffcc00;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 #000;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.05s, background-color 0.1s;
+        }
+
+        .btn-gold:active, .btn-action:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #000;
+        }
+
+        .counter-section {
+            background: #111;
+            border: 3px solid #ff0055;
+            box-shadow: 6px 6px 0 #000;
+            padding: 20px;
+            width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
+            gap: 15px;
             position: relative;
-            z-index: 20;
-            pointer-events: auto;
+            z-index: 5;
         }
 
-        .contact-handle {
-            font-family: 'Warface', 'Arial Black', sans-serif;
-            color: #ffcc00;
-            text-decoration: none;
-            text-transform: lowercase;
-            letter-spacing: 1px;
+        .counter-title {
+            font-size: 1.1rem;
+            color: #ff0055;
+            text-transform: uppercase;
             text-shadow: 2px 2px 0 #000;
-            transition: opacity 0.2s ease;
-            display: inline-block;
-            max-width: 100%;
-            word-break: break-word;
-            font-size: 1.2rem;
         }
 
-        .contact-handle:hover { opacity: 0.9; }
+        .counter-buttons {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            color: #fff;
+            border-color: #ff0055;
+        }
+
+        .btn-action.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            border-color: #555;
+            color: #888;
+        }
+
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            color: #ff0055;
+            z-index: 1000;
+            animation: floatUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx)), calc(-50% - 120px)) scale(1.4) rotate(var(--dr));
+            }
+        }
 
         .drag-tip {
-            position: absolute;
-            left: calc(50% - 160px);
-            top: calc(48% - 389px);
-            transform: translate(-50%, -50%);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            position: fixed;
+            left: 20px;
+            top: 20px;
             color: #ff2a2a;
-            font-size: 1rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            z-index: 12;
             pointer-events: none;
-            text-shadow: 2px 2px 0 #000;
+            text-shadow: 1px 1px 0 #000;
+            z-index: 5;
         }
 
-        .drag-tip .arrow {
-            font-size: 2rem;
-            line-height: 1;
-            color: #ff2a2a;
-            display: inline-block;
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #111;
+            color: #ffcc00;
+            border: 2px solid #ffcc00;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            box-shadow: 4px 4px 0 #000;
+            z-index: 2000;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
         }
 
-        @media (max-width: 768px) {
-            body { padding: 20px 14px; justify-content: center; }
-            h1 { font-size: 2.1rem; line-height: 1.1; max-width: 90vw; }
-            .subtitle { font-size: 0.95rem; padding: 6px 12px; }
-            #timer { gap: 8px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
-            .time-block { min-width: 68px; padding: 10px 12px; box-shadow: 3px 3px 0 #000; }
-            .time-number { font-size: 2.1rem; }
-            .time-label { font-size: 0.7rem; }
-            .motivation { margin-top: 28px; font-size: 0.9rem; max-width: 88vw; }
-            .contact-block { margin-top: 14px; gap: 6px; }
-            .contact-handle { font-size: 1rem; }
-            .drag-tip {
-                left: 50%;
-                top: 16%;
-                transform: translate(-50%, 0);
-                font-size: 0.72rem;
-                gap: 6px;
-            }
-            .drag-tip .arrow { font-size: 1.5rem; transform: rotate(-90deg); }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .drag-tip { display: none; }
+            h1 { font-size: 1.65rem; }
+            .card { padding: 16px; }
         }
     </style>
 </head>
 <body>
     <canvas id="ribbonCanvas"></canvas>
-    <div class="drag-tip"><span>можно двигать</span><span class="arrow">→</span></div>
+    <div class="drag-tip">ленты двигаются если че →</div>
 
-    <h1>Ждем лета</h1>
-    <div class="subtitle">До летней свободы осталось всего лишь:</div>
+    <div class="wrap">
+        <h1>Кодекс этики инспектора Schadge</h1>
+        <div class="subtitle">Schadge Inspector // Правила сообщества</div>
 
-    <div id="timer">
-        <div class="time-block"><span class="time-number" id="days">00</span><span class="time-label">Дней</span></div>
-        <div class="time-block"><span class="time-number" id="hours">00</span><span class="time-label">Часов</span></div>
-        <div class="time-block"><span class="time-number" id="minutes">00</span><span class="time-label">Минут</span></div>
-        <div class="time-block"><span class="time-number" id="seconds">00</span><span class="time-label">Секунд</span></div>
+        <nav class="nav-bar" aria-label="Навигация по кодексу">
+            <a class="nav-link" href="#scope">Область действия</a>
+            <a class="nav-link" href="#rules">Основные правила</a>
+            <a class="nav-link" href="#harassment">Недопустимое поведение</a>
+            <a class="nav-link" href="#contacts">Контакты и вопросы</a>
+        </nav>
+
+        <section class="card" id="scope">
+            <h2>// Общие положения и область действия</h2>
+            <p>
+                Как и всё техническое сообщество в целом, команда и сообщество Schadge Inspector состоят из специалистов и волонтёров со всего мира, работающих над всеми аспектами миссии, включая наставничество, обучение и обмен опытом.
+            </p>
+            <p>
+                Разнообразие — одна из наших главных сильных сторон, но оно также может приводить к проблемам в общении и недовольству. Поэтому мы сформулировали базовые правила, которых просим придерживаться. Этот кодекс в равной степени применим к основателям, сопровождающим и тем, кто ищет помощи или руководства.
+            </p>
+            <p>
+                Это не исчерпывающий список запретов. Воспринимайте документ как практическое руководство, которое помогает сохранять рабочую атмосферу в проекте и связанных с ним сообществах.
+            </p>
+            <p>
+                Настоящий кодекс поведения распространяется на все пространства, управляемые проектом Schadge Inspector или AxellTseymet: репозитории, трекеры задач, чаты, списки рассылки, стримы, обзоры и любые другие площадки проекта. Нарушения за пределами этих пространств также могут повлиять на возможность участия в них.
+            </p>
+        </section>
+
+        <section class="card" id="rules">
+            <h2>// Основные правила</h2>
+            <ul class="rules-list">
+                <li>
+                    <span class="rule-head">1. Будьте дружелюбны и терпеливы</span>
+                    Помогайте новичкам, давайте понятную обратную связь и не срывайтесь на тех, кто только разбирается в инструментах.
+                </li>
+                <li>
+                    <span class="rule-head">2. Будьте гостеприимны</span>
+                    Мы стремимся быть сообществом, которое поддерживает людей любых взглядов и идентичностей: независимо от расы, этнической принадлежности, культуры, национального происхождения, цвета кожи, иммиграционного статуса, социального или экономического класса, образования, пола, сексуальной ориентации, гендерной идентичности и самовыражения, возраста, телосложения, семейного положения, политических убеждений, религии, а также умственных и физических особенностей.
+                </li>
+                <li>
+                    <span class="rule-head">3. Будьте внимательны</span>
+                    Вашим кодом, отчётами и советами пользуются другие люди, и вы сами зависите от чужой работы. Учитывайте последствия решений для коллег и пользователей и помните, что участники могут общаться не на своём родном языке.
+                </li>
+                <li>
+                    <span class="rule-head">4. Проявляйте уважение</span>
+                    Разногласия — не повод для грубости или личных нападок. Сообщество, где люди чувствуют себя небезопасно, не работает. Уважение должно сохраняться как внутри проекта, так и за его пределами.
+                </li>
+                <li>
+                    <span class="rule-head">5. Следите за формулировками</span>
+                    Не оскорбляйте и не унижайте участников. Профессиональный тон обязателен даже при разборе ошибок и уязвимостей.
+                </li>
+                <li>
+                    <span class="rule-head">6. Старайтесь понять позицию оппонента</span>
+                    Технические и организационные споры нормальны. Неспособность сразу согласиться с чужим подходом не делает человека «неправым». Ошибаться свойственно всем — вместо обвинений фокусируйтесь на решении проблемы и выводах.
+                </li>
+            </ul>
+        </section>
+
+        <section class="card" id="harassment">
+            <h2>// Недопустимое поведение и домогательства</h2>
+            <p>
+                Домогательства, травля и дискриминация в любом виде запрещены. В частности, недопустимы:
+            </p>
+            <ul>
+                <li>Жестокие угрозы или высказывания, направленные против другого человека.</li>
+                <li>Дискриминационные шутки и высказывания.</li>
+                <li>Публикация материалов сексуального характера или сцен насилия.</li>
+                <li>Публикация или угроза публикации личных данных других людей («доксинг»).</li>
+                <li>Личные оскорбления, особенно с расистскими, сексистскими или иными дискриминационными выражениями.</li>
+                <li>Нежелательное сексуальное внимание.</li>
+                <li>Пропаганда или поощрение любого из перечисленных действий.</li>
+                <li>Повторные навязчивые контакты — если человек просит остановиться, остановитесь.</li>
+            </ul>
+        </section>
+
+        <section class="card" id="contacts">
+            <h2>// Сообщения о нарушениях и вопросы</h2>
+            <p>
+                Если вы считаете, что кто-то нарушил кодекс поведения, напишите на электронную почту <strong>axelltseymet@gmail.com</strong>. Постарайтесь приложить контекст или ссылки на сообщения, чтобы разбор прошёл быстрее.
+            </p>
+            <p>
+                Есть вопросы по правилам или работе проекта? Свяжитесь с командой напрямую по почте или через официальные каналы AxellTseymet.
+            </p>
+            <div class="contact-block">
+                <button class="btn-gold" id="copyMailBtn" type="button">Копировать email</button>
+                <a class="btn-gold" href="mailto:axelltseymet@gmail.com">Написать на почту</a>
+                <a class="btn-gold" href="https://t.me/PanzerMausVIII" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+        </section>
+
+        <section class="counter-section">
+            <div class="counter-title">Респект кодексу и проекту ❤️</div>
+            <div class="counter-buttons">
+                <button class="btn-action" id="oneLikeBtn" type="button">
+                    <span>1 Респект:</span>
+                    <span id="oneLikeCount">0</span>
+                </button>
+                <button class="btn-action" id="tapLikeBtn" type="button">
+                    <span>Затапать любовь 💥:</span>
+                    <span id="tapLikeCount">0</span>
+                </button>
+            </div>
+        </section>
     </div>
 
-    <div class="motivation" id="phrase">Держитесь, глупцы...</div>
-
-    <div class="contact-block">
-        <a class="contact-handle" href="https://t.me/PanzerMausVIII" target="_blank" rel="noopener noreferrer">@Panzerkampfwagen</a>
-    </div>
+    <div class="toast" id="toast">Скопировано: axelltseymet@gmail.com</div>
 
     <script>
+        const toast = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        document.getElementById('copyMailBtn').addEventListener('click', async () => {
+            const mail = 'axelltseymet@gmail.com';
+            try {
+                await navigator.clipboard.writeText(mail);
+            } catch (_) {
+                const ta = document.createElement('textarea');
+                ta.value = mail;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            }
+            showToast('Скопировано: ' + mail);
+        });
+
         const canvas = document.getElementById('ribbonCanvas');
         const ctx = canvas.getContext('2d');
         let width, height;
@@ -232,22 +468,19 @@
         patternCanvas.width = stripeWidth * 2;
         patternCanvas.height = stripeWidth * 2;
         const pCtx = patternCanvas.getContext('2d');
-
         pCtx.fillStyle = '#ffcc00';
         pCtx.fillRect(0, 0, stripeWidth, stripeWidth * 2);
         pCtx.fillStyle = '#000000';
         pCtx.fillRect(stripeWidth, 0, stripeWidth, stripeWidth * 2);
-
         const stripePattern = ctx.createPattern(patternCanvas, 'repeat');
 
         const mouse = { x: 0, y: 0, down: false, target: null, segment: 0 };
 
         class Ribbon {
-            constructor({ percentX, widthValue, totalLength, angle, seed }) {
+            constructor({ percentX, widthValue, totalLength, seed }) {
                 this.percentX = percentX;
                 this.widthValue = widthValue;
                 this.totalLength = totalLength;
-                this.angle = angle;
                 this.seed = seed;
                 this.segCount = 12;
                 this.segLength = totalLength / this.segCount;
@@ -294,11 +527,7 @@
                         const diff = (this.segLength - dist) / dist * 0.5;
                         const offsetX = dx * diff;
                         const offsetY = dy * diff;
-
-                        if (i > 0) {
-                            p1.x -= offsetX;
-                            p1.y -= offsetY;
-                        }
+                        if (i > 0) { p1.x -= offsetX; p1.y -= offsetY; }
                         p2.x += offsetX;
                         p2.y += offsetY;
                     }
@@ -320,7 +549,6 @@
                     const dLen = Math.hypot(dx, dy) || 1;
                     const nx = (-dy / dLen) * half;
                     const ny = (dx / dLen) * half;
-
                     left[i] = { x: p.x + nx, y: p.y + ny };
                     right[len - 1 - i] = { x: p.x - nx, y: p.y - ny };
                 }
@@ -333,11 +561,7 @@
 
                 ctx.beginPath();
                 ctx.moveTo(left[0].x, left[0].y);
-
-                for (let i = 1; i < len; i++) {
-                    ctx.lineTo(left[i].x, left[i].y);
-                }
-
+                for (let i = 1; i < len; i++) ctx.lineTo(left[i].x, left[i].y);
                 for (let i = 1; i <= 8; i++) {
                     const t = i / 9;
                     const x = pA.x + (pB.x - pA.x) * t;
@@ -345,11 +569,7 @@
                     const wave = Math.sin((i + this.seed) * 1.8) * (18 * (1 - t));
                     ctx.lineTo(x + uy * wave, y - ux * wave);
                 }
-
-                for (let i = 0; i < len; i++) {
-                    ctx.lineTo(right[i].x, right[i].y);
-                }
-
+                for (let i = 0; i < len; i++) ctx.lineTo(right[i].x, right[i].y);
                 ctx.closePath();
 
                 const start = this.points[0];
@@ -360,35 +580,26 @@
                 ctx.clip();
                 ctx.translate((start.x + end.x) / 2, (start.y + end.y) / 2);
                 ctx.rotate(angle + Math.PI / 4);
-
                 ctx.fillStyle = stripePattern;
                 ctx.fillRect(-1000, -1000, 2000, 2000);
-
                 ctx.restore();
             }
         }
 
         let ribbons = [];
-
         function initRibbons() {
             const mobile = window.innerWidth < 768;
             const config = mobile ? [
-                { percentX: 8, widthValue: 26, totalLength: 150, angle: 28, seed: 0.8 },
-                { percentX: 28, widthValue: 42, totalLength: 200, angle: 20, seed: 1.7 },
-                { percentX: 50, widthValue: 32, totalLength: 140, angle: 24, seed: 2.6 },
-                { percentX: 72, widthValue: 50, totalLength: 220, angle: 18, seed: 3.9 },
-                { percentX: 92, widthValue: 28, totalLength: 170, angle: 30, seed: 5.2 }
+                { percentX: 8, widthValue: 26, totalLength: 150, seed: 0.8 },
+                { percentX: 92, widthValue: 28, totalLength: 170, seed: 5.2 }
             ] : [
-                { percentX: 8, widthValue: 44, totalLength: 240, angle: 28, seed: 0.8 },
-                { percentX: 28, widthValue: 70, totalLength: 330, angle: 20, seed: 1.7 },
-                { percentX: 50, widthValue: 54, totalLength: 220, angle: 24, seed: 2.6 },
-                { percentX: 72, widthValue: 82, totalLength: 390, angle: 18, seed: 3.9 },
-                { percentX: 92, widthValue: 48, totalLength: 280, angle: 30, seed: 5.2 }
+                { percentX: 8, widthValue: 44, totalLength: 240, seed: 0.8 },
+                { percentX: 28, widthValue: 70, totalLength: 330, seed: 1.7 },
+                { percentX: 72, widthValue: 82, totalLength: 390, seed: 3.9 },
+                { percentX: 92, widthValue: 48, totalLength: 280, seed: 5.2 }
             ];
-
             ribbons = config.map(item => new Ribbon(item));
         }
-
         initRibbons();
 
         function handleStart(clientX, clientY) {
@@ -396,7 +607,6 @@
             mouse.x = clientX - rect.left;
             mouse.y = clientY - rect.top;
             mouse.down = true;
-
             let minDist = Infinity;
             ribbons.forEach((ribbon) => {
                 ribbon.points.forEach((point, index) => {
@@ -420,19 +630,13 @@
         canvas.addEventListener('touchstart', e => {
             if (e.touches.length) handleStart(e.touches[0].clientX, e.touches[0].clientY);
         }, { passive: true });
-
         window.addEventListener('mousemove', e => handleMove(e.clientX, e.clientY));
         window.addEventListener('touchmove', e => {
             if (e.touches.length) handleMove(e.touches[0].clientX, e.touches[0].clientY);
         }, { passive: true });
-
         window.addEventListener('mouseup', () => { mouse.down = false; mouse.target = null; });
         window.addEventListener('touchend', () => { mouse.down = false; mouse.target = null; });
-
-        window.addEventListener('resize', () => {
-            resize();
-            initRibbons();
-        });
+        window.addEventListener('resize', () => { resize(); initRibbons(); });
 
         function drawLoop(time) {
             ctx.clearRect(0, 0, width, height);
@@ -442,52 +646,103 @@
             }
             requestAnimationFrame(drawLoop);
         }
-
         requestAnimationFrame(drawLoop);
+    </script>
 
-        const elDays = document.getElementById('days');
-        const elHours = document.getElementById('hours');
-        const elMinutes = document.getElementById('minutes');
-        const elSeconds = document.getElementById('seconds');
-        const elPhrase = document.getElementById('phrase');
+    <script type="module">
+        const oneLikeBtn = document.getElementById('oneLikeBtn');
+        const oneLikeCount = document.getElementById('oneLikeCount');
+        const tapLikeBtn = document.getElementById('tapLikeBtn');
+        const tapLikeCount = document.getElementById('tapLikeCount');
 
-        const phrases = [
-            'Каждый звонок приближает нас к лету... Или к отчислению.',
-            'Терпение — твой главный скилл на этот год.',
-            'Помним, любим, скорбим по теплым дням.',
-            'Не плачь, потому что это началось. Улыбнись, потому что... ладно, плачь.',
-            'Главное — пережить зиму, дальше проще.'
-        ];
+        let hasSingleLiked = localStorage.getItem('schadge_coc_single_like') === 'true';
+        let localOne = Number(localStorage.getItem('schadge_coc_one') || 0);
+        let localTap = Number(localStorage.getItem('schadge_coc_tap') || 0);
 
-        elPhrase.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+        oneLikeCount.textContent = localOne;
+        tapLikeCount.textContent = localTap;
+        if (hasSingleLiked) oneLikeBtn.classList.add('disabled');
 
-        function updateTimer() {
-            const currentYear = new Date().getFullYear();
-            const nextSummer = new Date(currentYear + 1, 5, 1, 0, 0, 0).getTime();
-            const difference = nextSummer - Date.now();
-
-            if (difference <= 0) {
-                elDays.textContent = '00';
-                elHours.textContent = '00';
-                elMinutes.textContent = '00';
-                elSeconds.textContent = '00';
-                elPhrase.textContent = 'Лето пришло!';
-                return;
-            }
-
-            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-            elDays.textContent = String(days).padStart(2, '0');
-            elHours.textContent = String(hours).padStart(2, '0');
-            elMinutes.textContent = String(minutes).padStart(2, '0');
-            elSeconds.textContent = String(seconds).padStart(2, '0');
+        function spawnHeart(e) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.textContent = '❤️';
+            heart.style.left = (e ? e.clientX : window.innerWidth / 2) + 'px';
+            heart.style.top = (e ? e.clientY : window.innerHeight / 2) + 'px';
+            heart.style.setProperty('--dx', (Math.random() - 0.5) * 120 + 'px');
+            heart.style.setProperty('--dr', (Math.random() - 0.5) * 60 + 'deg');
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1200);
         }
 
-        updateTimer();
-        setInterval(updateTimer, 1000);
+        function bindLocalFallback() {
+            oneLikeBtn.addEventListener('click', (e) => {
+                if (hasSingleLiked) return;
+                hasSingleLiked = true;
+                localOne += 1;
+                localStorage.setItem('schadge_coc_single_like', 'true');
+                localStorage.setItem('schadge_coc_one', String(localOne));
+                oneLikeCount.textContent = localOne;
+                oneLikeBtn.classList.add('disabled');
+                spawnHeart(e);
+            });
+            tapLikeBtn.addEventListener('click', (e) => {
+                localTap += 1;
+                localStorage.setItem('schadge_coc_tap', String(localTap));
+                tapLikeCount.textContent = localTap;
+                spawnHeart(e);
+            });
+        }
+
+        if (typeof __firebase_config === 'undefined') {
+            bindLocalFallback();
+        } else {
+            try {
+                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+                const { getFirestore, doc, onSnapshot, setDoc, updateDoc, increment } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'schadge-coc';
+                const app = initializeApp(JSON.parse(__firebase_config));
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                if (typeof __custom_token !== 'undefined' && __custom_token) {
+                    await signInWithCustomToken(auth, __custom_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                const docRef = doc(db, 'artifacts', appId, 'public', 'coc_counters');
+                onSnapshot(docRef, (snap) => {
+                    if (snap.exists()) {
+                        const d = snap.data();
+                        oneLikeCount.textContent = d.oneLike || 0;
+                        tapLikeCount.textContent = d.tapLike || 0;
+                    } else {
+                        setDoc(docRef, { oneLike: 0, tapLike: 0 }).catch(() => {});
+                    }
+                });
+
+                oneLikeBtn.addEventListener('click', async (e) => {
+                    if (hasSingleLiked) return;
+                    hasSingleLiked = true;
+                    localStorage.setItem('schadge_coc_single_like', 'true');
+                    oneLikeBtn.classList.add('disabled');
+                    spawnHeart(e);
+                    try { await updateDoc(docRef, { oneLike: increment(1) }); }
+                    catch (_) { await setDoc(docRef, { oneLike: 1, tapLike: 0 }, { merge: true }); }
+                });
+
+                tapLikeBtn.addEventListener('click', async (e) => {
+                    spawnHeart(e);
+                    try { await updateDoc(docRef, { tapLike: increment(1) }); }
+                    catch (_) { await setDoc(docRef, { oneLike: 0, tapLike: 1 }, { merge: true }); }
+                });
+            } catch (_) {
+                bindLocalFallback();
+            }
+        }
     </script>
 </body>
 </html>
